@@ -1,27 +1,25 @@
-
-name: CocoaFlux Android
-on: {push: {branches: [main]}, workflow_dispatch: {}}
+name: CocoaFlux
+on:
+  push: {branches: [main], tags: ['v*']}
+  workflow_dispatch: {}
 permissions: {contents: write}
-env: {ELECTRON_SKIP_BINARY_DOWNLOAD: '1', VERSION: '0.1.4-beta'}
 jobs:
-  apk:
-    runs-on: ubuntu-latest
+  compilar:
+    runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v6.1.0   # soporta repositorios SHA-256
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: 21}
-      - name: 1. Instalar dependencias
-        run: npm install
-      - name: 2. Crear el icono de coco
-        shell: node {0}
+      - name: Crear icono de coco y fijar versión
+        run: npm pkg set version=0.9.1-beta build.win.icon=assets/icon.png
+      - shell: node {0}
         run: |
           const fs = require('fs'), zlib = require('zlib')
-          const S = 192, raw = Buffer.alloc(S * (S * 4 + 1))
+          const S = 512, raw = Buffer.alloc(S * (S * 4 + 1))
           for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-            const d = Math.hypot(x - 96, y - 96)
-            raw.set(d < 40 ? [217,236,234,255] : d < 68 ? [251,245,234,255] : d < 90 ? [90,52,24,255] : [0,0,0,0], y * (S * 4 + 1) + 1 + x * 4)
+            const d = Math.hypot(x - 256, y - 256)
+            const c = d < 106 ? [217,236,234,255] : d < 180 ? [251,245,234,255] : d < 232 ? [90,52,24,255] : [0,0,0,0]
+            raw.set(c, y * (S * 4 + 1) + 1 + x * 4)
           }
           const chunk = (type, data) => {
             const body = Buffer.concat([Buffer.from(type), data]), len = Buffer.alloc(4), crc = Buffer.alloc(4)
@@ -29,26 +27,37 @@ jobs:
             return Buffer.concat([len, body, crc])
           }
           const head = Buffer.alloc(13); head.writeUInt32BE(S, 0); head.writeUInt32BE(S, 4); head[8] = 8; head[9] = 6
-          fs.writeFileSync('icon-android.png', Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),
+          fs.mkdirSync('assets', { recursive: true })
+          fs.writeFileSync('assets/icon.png', Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),
             chunk('IHDR', head), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]))
-      - name: 3. Compilar la app y crear el proyecto Android
+      - name: Configurar el instalador MSI
+        shell: node {0}
         run: |
-          npm run build
-          npx cap add android
-          npx cap sync android
-          sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <application|' android/app/src/main/AndroidManifest.xml
-          sed -i "s/versionName \"1.0\"/versionName \"$VERSION\"/" android/app/build.gradle
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
-          for d in android/app/src/main/res/mipmap-*; do cp icon-android.png $d/ic_launcher.png; cp icon-android.png $d/ic_launcher_round.png; done
-      - name: 4. Crear el APK y su SHA-256
-        run: |
-          cd android && chmod +x gradlew && ./gradlew assembleDebug && cd ..
-          mkdir release && cp android/app/build/outputs/apk/debug/app-debug.apk release/CocoaFlux-$VERSION.apk
-          cd release && sha256sum *.apk > SHA256-android.txt
-      - uses: actions/upload-artifact@v4
-        with: {name: CocoaFlux-Android, path: release/}
-      - uses: softprops/action-gh-release@v2
+          const fs = require('fs'), p = JSON.parse(fs.readFileSync('package.json'))
+          p.build.msi = { oneClick: false, perMachine: false, createDesktopShortcut: 'always', shortcutName: 'CocoaFlux' }
+          fs.writeFileSync('package.json', JSON.stringify(p, null, 2))
+      - name: 1. Instalar dependencias
+        run: npm install
+      - name: 2. Revisar TypeScript
+        run: npm run typecheck
+      - name: 3. Arrancar y probar el servidor Node
+        run: npm test
+      - name: 4. Empaquetar el servidor Node
+        run: npm run bundle
+      - name: 4b. Compilar la interfaz y crear el .msi x64
+        run: npm run bundle && npx vite build && npx electron-builder --win msi --x64 --publish never
+        env: {VITE_SERVER_URL: "${{ vars.SERVER_URL }}"}
+      - name: 5. Calcular SHA-256
+        shell: pwsh
+        run: Get-ChildItem release/*.msi | % { "$((Get-FileHash $_ -Algorithm SHA256).Hash)  $($_.Name)" } | Set-Content release/SHA256.txt
+      - name: 6. Guardar el instalador
+        uses: actions/upload-artifact@v4
+        with: {name: CocoaFlux, path: "release/*.msi\nrelease/SHA256.txt"}
+      - name: 7. Publicar en Releases
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-v0.1.4-beta
+          tag_name: v0.9.1-beta
           prerelease: true
-          files: release/*
+          files: |
+            release/*.msi
+            release/SHA256.txt
