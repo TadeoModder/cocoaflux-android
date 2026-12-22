@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Nunito:wght@400;700&display=swap');
 :root{color-scheme:dark;--husk:#160c08;--cocoa:#2a1710;--shell:#4a2b1b;--milk:#fbf3e6;--mango:#ffb23e;--lagoon:#2f6bff;--palm:#35d6b4}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--shell) transparent}
@@ -83,6 +82,31 @@ h1,h2,.chat header,.chat li>b{font-family:'Bricolage Grotesque','Segoe UI Emoji'
 .boost button{background:#fbf3e624;color:#fff}
 .gold{color:#ffd25a;text-shadow:0 0 14px #ffb23e99}
 
+/* 0.9.1-beta: animaciones, boosts deslizables y modo compacto */
+body::before{content:'';position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 25% 30%,#ff9d2e59,transparent 28%),radial-gradient(circle at 75% 25%,#2f6bff45,transparent 30%),radial-gradient(circle at 55% 80%,#35d6b445,transparent 28%);animation:drift 18s ease-in-out infinite alternate}
+aside{background:#190e09cc}section{background:#2a1710bf}.chat ul{background:#26150eb3}
+.layout:not([style*=url]),.chat:not([style*=url]){background:linear-gradient(120deg,#2a171000,#8a4b2026,#2a171000) 0/300% 100%;animation:shine 12s linear infinite alternate}
+aside button,section>button,section div>button{animation:in .25s ease-out both}
+section{animation:in .3s ease-out}
+dialog[open]{animation:pop .22s cubic-bezier(.2,1.4,.4,1)}
+.chat>div{display:flex;flex-wrap:wrap;gap:4px;padding:6px 12px;background:#26150e;animation:pop .18s ease-out}
+details[open]>*:not(summary){animation:in .2s ease-out}
+.perks{flex:1 0 100%;min-width:0;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.perks article{flex:0 0 160px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:#0004;opacity:.7}
+.perks article.on{opacity:1;background:linear-gradient(135deg,#ff73c755,#8b5cf655);box-shadow:inset 0 0 0 1px #ff8ad8}
+.member{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:2px 6px;border-radius:8px}
+.member:hover{background:#fbf3e60f}
+.member img{width:22px;height:22px}
+.member button{padding:0 8px!important;font-size:12px;display:none}
+.member:hover button,.member:focus-within button{display:inline-block}
+.boost{padding:8px 10px;gap:4px}
+aside button,section div>button{padding:3px 9px}
+.chat li{margin-top:2px}
+@keyframes drift{to{transform:translate(8%,6%) rotate(12deg)}}
+@keyframes shine{to{background-position:100% 0}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@media (prefers-reduced-motion:reduce){*,body::before{animation:none!important}}
+
 @media (max-width:700px){
   body{padding:var(--safe-area-inset-top,env(safe-area-inset-top,0px)) 0 var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
   .layout{flex-direction:column;height:auto;min-height:100dvh}
@@ -90,3 +114,4 @@ h1,h2,.chat header,.chat li>b{font-family:'Bricolage Grotesque','Segoe UI Emoji'
   .chat{height:calc(100dvh - var(--safe-area-inset-top,env(safe-area-inset-top,0px)) - var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
   .chat li .act{opacity:1}
 }
+@media (hover:none){.member button{display:inline-block}.chat li .act{opacity:1}}
