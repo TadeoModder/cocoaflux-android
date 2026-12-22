@@ -10,7 +10,7 @@
   </b>
 </p>
 <p align="center">
-<img src="https://img.shields.io/badge/Version 0.1.3-4641D9?style=for-the-badge">
+<img src="https://img.shields.io/badge/Version 0.1.4-beta-4641D9?style=for-the-badge">
 <img src="https://img.shields.io/badge/Platform-4641D9?style=for-the-badge">
 <img src="https://img.shields.io/badge/TypeScript coded-4641D9?style=for-the-badge">
 <img src="https://img.shields.io/badge/Node.js 20 or more-4641D9?style=for-the-badge">
