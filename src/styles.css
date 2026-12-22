@@ -1,0 +1,92 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Nunito:wght@400;700&display=swap');
+:root{color-scheme:dark;--husk:#160c08;--cocoa:#2a1710;--shell:#4a2b1b;--milk:#fbf3e6;--mango:#ffb23e;--lagoon:#2f6bff;--palm:#35d6b4}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--shell) transparent}
+body{margin:0;font:15px/1.5 Nunito,system-ui,sans-serif;color:var(--milk);background:radial-gradient(120% 90% at 10% 0%,#5a3018,var(--husk) 60%) fixed}
+h1,h2,h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:10px 4px}
+h2{font-size:30px;font-weight:800}h4{color:var(--mango);font-size:14px}
+button,input,select{font:inherit;color:inherit;margin:3px;padding:8px 14px;border:1px solid #fbf3e61f;border-radius:12px;background:#fbf3e612}
+button{cursor:pointer;font-weight:700;transition:transform .12s,background .12s,box-shadow .12s}
+button:hover{background:var(--shell);transform:translateY(-2px);box-shadow:0 6px 16px #0007}
+button:active{transform:none}
+:focus-visible{outline:2px solid var(--palm);outline-offset:2px}
+option{background:var(--cocoa)}
+img{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle}
+.layout,.chat{display:flex;height:100vh;gap:10px;padding:10px;background-size:cover;background-position:center}
+.chat{flex-direction:column}
+aside,section,.chat header,.chat ul,.chat footer{background:#2a1710d9;border:1px solid #fbf3e614;border-radius:20px;backdrop-filter:blur(14px)}
+aside,section{padding:12px;overflow:auto}
+aside{width:240px;flex-shrink:0;display:flex;flex-direction:column}
+aside:first-child{background:#160c08e6}
+section{flex:1}
+section div>button{margin-right:6px}
+.banner{width:100%;height:96px;flex-shrink:0;border-radius:14px;border:2px solid var(--mango)}
+.chat header{padding:8px 12px;font:800 20px 'Bricolage Grotesque',system-ui,sans-serif}
+.chat ul{flex:1;margin:0;padding:12px;overflow:auto;list-style:none}
+.chat li{padding:8px 12px;border-radius:14px}
+.chat li:hover{background:#fbf3e60d}
+.chat li>button:not(.cb){padding:2px 8px;opacity:.35}
+.chat li:hover>button,.chat li>button:focus-visible{opacity:1}
+.chat footer{display:flex;padding:8px}
+footer input{flex:1;border-radius:999px}
+footer>button{width:44px;border-radius:50%;background:var(--mango);color:var(--husk)}
+.cb{display:block;width:min(340px,100%);border:0;border-radius:8px;background:linear-gradient(180deg,#4d83ff,var(--lagoon));box-shadow:0 4px 0 #173a99;color:#fff}
+.cb:hover{background:#4d83ff;box-shadow:0 6px 0 #173a99,0 0 22px #2f6bff99}
+.big{width:auto;height:auto;max-width:min(400px,100%);border-radius:14px}
+blockquote{margin:6px 0;max-width:460px;padding:10px 14px;border-left:5px solid var(--mango);border-radius:10px;background:#160c08b3}
+mark{background:#ffb23e33;color:var(--mango);border-radius:6px;padding:0 4px}
+.ping{background:#ffb23e1f;box-shadow:inset 3px 0 var(--mango)}
+summary{cursor:pointer;color:var(--palm)}
+.box{display:flex;flex-direction:column;width:min(360px,92%);margin:6vh auto;padding:24px;color:var(--milk);background:#2a1710f2;border:1px solid var(--shell);border-radius:24px;box-shadow:0 24px 60px #000a}
+dialog.box{margin:auto}dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
+main.box h1{font-size:44px;text-align:center}main.box h1::before{content:'🥥';display:block;font-size:72px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 0.8.0: diseño compacto */
+body{font-size:14px;line-height:1.35;background:#1d100a}
+.layout,.chat{gap:0;padding:0}
+aside,section,.chat header,.chat ul,.chat footer{border:0;border-radius:0;backdrop-filter:none;box-shadow:none}
+aside{background:#190e09f2;padding:8px}section{background:#2a1710f2;padding:8px 14px}
+aside button,section div>button{margin:1px 0;padding:5px 10px;border:0;border-radius:6px;background:transparent;text-align:left;color:#cdb9a6}
+aside button:hover,section div>button:hover{background:#fbf3e614;color:var(--milk);transform:none;box-shadow:none}
+h2{font-size:20px;border-bottom:1px solid #0006;padding-bottom:8px}h4{font-size:12px;margin:12px 4px 2px}
+.chat header{background:#2a1710;padding:6px 12px;font-size:16px;border-bottom:1px solid #0008}
+.chat header::after{content:'';float:right;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--palm)}
+.chat ul{background:#26150ef2;padding:8px 0}
+.chat li{position:relative;min-height:44px;margin-top:6px;padding:2px 90px 2px 66px;border-radius:0;animation:in .2s ease-out}
+.chat li:hover{background:#0000002e}
+.av{position:absolute;left:14px;top:4px;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--shell);font-size:22px;transition:border-radius .2s}
+.chat li:hover .av{border-radius:50%}
+.chat li>b{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:15px}
+time{margin-left:8px;font-size:11px;color:#a8917e}
+.chat li .act{position:absolute;top:-8px;right:54px;padding:2px 8px;background:var(--cocoa);opacity:0}
+.chat li .act:last-of-type{right:12px}
+.chat li:hover .act,.chat li .act:focus-visible{opacity:1}
+.chat footer{background:#26150e;padding:4px 12px 12px;gap:6px}
+footer input{margin:0;padding:11px 16px;border:0;border-radius:12px;background:#fbf3e617}
+footer>button{margin:0;flex-shrink:0;height:42px;width:42px;padding:0;font-size:20px}
+blockquote{background:linear-gradient(135deg,#3b2115,#1a0e08);box-shadow:0 6px 18px #0006}
+.cb{margin:5px 0}
+aside:last-child .banner{margin-bottom:-28px}
+.me{align-self:flex-start;position:relative;display:grid;place-items:center;width:68px;height:68px;margin:0 0 6px 8px;border:5px solid #190e09;border-radius:50%;background:var(--shell);font-size:32px;flex-shrink:0}
+aside:last-child>b{font-size:19px;padding-left:8px}
+aside:last-child>p{margin:6px 0;padding:8px 10px;border-radius:10px;background:#fbf3e60f}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+
+/* 0.9.0: emojis de Windows y boosts */
+body,button,input,select,h1,h2,h4,.chat li>b,.chat header{font-family:Nunito,'Segoe UI Emoji','Segoe UI Symbol',system-ui,sans-serif;font-variant-emoji:emoji}
+h1,h2,.chat header,.chat li>b{font-family:'Bricolage Grotesque','Segoe UI Emoji',system-ui,sans-serif}
+.cover{width:100%;height:130px;border-radius:12px}
+.boost{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;margin-bottom:8px;border-radius:12px;background:linear-gradient(120deg,#4b1f6f,#8a2f6b)}
+.boost progress{flex:1 0 100%;height:8px;accent-color:#ff8ad8}
+.boost small{flex:1 0 100%;color:#f6d9ee}
+.boost button{background:#fbf3e624;color:#fff}
+.gold{color:#ffd25a;text-shadow:0 0 14px #ffb23e99}
+
+@media (max-width:700px){
+  body{padding:var(--safe-area-inset-top,env(safe-area-inset-top,0px)) 0 var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+  .layout{flex-direction:column;height:auto;min-height:100dvh}
+  aside{width:auto}
+  .chat{height:calc(100dvh - var(--safe-area-inset-top,env(safe-area-inset-top,0px)) - var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
+  .chat li .act{opacity:1}
+}
